@@ -1,0 +1,359 @@
+:root {
+  --fg: #fff;
+  --gold: #ecd29a;
+  --panel-bg: rgba(255, 255, 255, 0.95);
+  --panel-fg: #1b1f27;
+  --panel-line: rgba(0, 0, 0, 0.14);
+  --accent: #1f7a63;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel-bg: rgba(18, 22, 30, 0.95);
+    --panel-fg: #eef1f6;
+    --panel-line: rgba(255, 255, 255, 0.18);
+    --accent: #5fd1ae;
+  }
+}
+
+html {
+  height: 100%;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  background: #0a1630;
+  color: var(--fg);
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#root,
+.app {
+  height: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Background */
+
+.bg,
+.pat {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.bg {
+  background-size: 200% 200%;
+  animation: drift 50s ease-in-out infinite alternate;
+}
+
+.pat {
+  opacity: 0.07;
+  pointer-events: none;
+  background-size: 80px 80px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes drift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* Clock and verse */
+
+main {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 1.5rem;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+.time {
+  font-weight: 300;
+  font-size: clamp(3.2rem, 10vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.date {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.hijri {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.verse {
+  max-width: 48rem;
+  margin: 0;
+  transition:
+    opacity 0.45s,
+    transform 0.45s;
+}
+
+.verse.out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.ar {
+  margin: 0 0 0.5rem;
+  font-family: Amiri, 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: calc(clamp(1.8rem, 4.6vw, 3.3rem) * var(--s, 1));
+  /* Tall enough that stacked diacritics are never clipped. */
+  line-height: 1.95;
+}
+
+.en {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: calc(clamp(1.2rem, 2.5vw, 1.75rem) * var(--s, 1));
+  line-height: 1.45;
+}
+
+.ref {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+/* Dock */
+
+.dock {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.dock button {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.dock button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.toast.on {
+  opacity: 1;
+}
+
+/* Settings panel */
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: min(21rem, 100%);
+  padding: calc(1.2rem + env(safe-area-inset-top, 0px)) 1.3rem
+    calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+  /* Native checkboxes, sliders and menus follow the panel's light or dark look. */
+  color-scheme: light dark;
+  text-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transform: translateX(100%);
+  visibility: hidden;
+  /* Closing: stay visible until the slide-out has finished. */
+  transition:
+    transform 0.3s,
+    visibility 0s 0.3s;
+}
+
+.panel.open {
+  transform: none;
+  visibility: visible;
+  /* Opening: visible at once, so the close button can take focus straight away. */
+  transition:
+    transform 0.3s,
+    visibility 0s;
+}
+
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.panel h3 {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.panel-close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The gold focus ring is too faint on the light panel. */
+.panel button:focus-visible,
+.panel input:focus-visible,
+.panel select:focus-visible {
+  outline-color: var(--accent);
+}
+
+.sws {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.sw {
+  height: 2.8rem;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.sw.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--panel-bg) inset;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--panel-line);
+  font-size: 0.92rem;
+}
+
+.row input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+.row select {
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--panel-line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.row input[type='range'] {
+  width: 8rem;
+  accent-color: var(--accent);
+}
+
+.hint {
+  margin: 1.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg {
+    animation: none;
+  }
+
+  .verse,
+  .panel,
+  .panel.open,
+  .toast {
+    transition: none;
+  }
+}

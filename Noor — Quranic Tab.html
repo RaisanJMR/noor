@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Noor</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap">
+  <style>
+    :root {
+      --fg: #fff;
+      --gold: #ecd29a;
+      --panel-bg: rgba(255, 255, 255, .95);
+      --panel-fg: #1b1f27;
+      --panel-line: rgba(0, 0, 0, .14);
+      --accent: #1f7a63;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --panel-bg: rgba(18, 22, 30, .95);
+        --panel-fg: #eef1f6;
+        --panel-line: rgba(255, 255, 255, .18);
+        --accent: #5fd1ae
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --panel-bg: rgba(18, 22, 30, .95);
+      --panel-fg: #eef1f6;
+      --panel-line: rgba(255, 255, 255, .18);
+      --accent: #5fd1ae
+    }
+
+    html {
+      height: 100%;
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      height: 100%;
+      background: #0a1630;
+      color: var(--fg);
+      font-family: Inter, system-ui, sans-serif;
+      overflow: hidden
+    }
+
+    .bg,
+    .pat {
+      position: fixed;
+      inset: 0;
+      z-index: 0
+    }
+
+    .bg {
+      background-size: 200% 200%;
+      animation: drift 50s ease-in-out infinite alternate
+    }
+
+    .pat {
+      opacity: .07;
+      pointer-events: none;
+      background-size: 80px 80px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")
+    }
+
+    .pat.off {
+      display: none
+    }
+
+    @keyframes drift {
+      from {
+        background-position: 0 0
+      }
+
+      to {
+        background-position: 100% 100%
+      }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      padding: 1.5rem;
+      text-align: center;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, .35)
+    }
+
+    #time {
+      font-weight: 300;
+      font-size: clamp(3.2rem, 10vw, 6.5rem);
+      line-height: 1;
+      letter-spacing: -.02em
+    }
+
+    #date {
+      margin-top: .7rem;
+      font-size: .95rem;
+      opacity: .8
+    }
+
+    #hijri {
+      margin-top: .15rem;
+      font-size: .85rem;
+      opacity: .6
+    }
+
+    .verse {
+      max-width: 48rem;
+      margin: 0;
+      transition: opacity .45s, transform .45s
+    }
+
+    .verse.out {
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    .ar {
+      margin: 0 0 .5rem;
+      font-family: Amiri, "Scheherazade New", "Noto Naskh Arabic", serif;
+      font-size: calc(clamp(1.8rem, 4.6vw, 3.3rem)*var(--s, 1));
+      line-height: 1.95
+    }
+
+    .en {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: calc(clamp(1.2rem, 2.5vw, 1.75rem)*var(--s, 1));
+      line-height: 1.45
+    }
+
+    .ref {
+      margin-top: 1rem;
+      font-size: .85rem;
+      color: var(--gold)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .dock {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      gap: .5rem;
+      padding: 1rem;
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px))
+    }
+
+    .dock button {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(8px)
+    }
+
+    .dock button:hover {
+      background: rgba(255, 255, 255, .24)
+    }
+
+    svg.i {
+      width: 1.15rem;
+      height: 1.15rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      z-index: 5;
+      transform: translateX(-50%);
+      padding: .5rem 1rem;
+      border-radius: 2rem;
+      background: rgba(0, 0, 0, .6);
+      color: #fff;
+      font-size: .85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s
+    }
+
+    #toast.on {
+      opacity: 1
+    }
+
+    #panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      width: min(21rem, 100%);
+      padding: calc(1.2rem + env(safe-area-inset-top, 0px)) 1.3rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+      overflow: auto;
+      background: var(--panel-bg);
+      color: var(--panel-fg);
+      text-shadow: none;
+      backdrop-filter: blur(16px);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .3s, visibility .3s
+    }
+
+    #panel.open {
+      transform: none;
+      visibility: visible
+    }
+
+    #panel header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem
+    }
+
+    #panel h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 500
+    }
+
+    #panel h3 {
+      margin: 1.4rem 0 .6rem;
+      font-size: .9rem;
+      font-weight: 500;
+      opacity: .7
+    }
+
+    #panel button.x {
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer
+    }
+
+    .sws {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .5rem
+    }
+
+    .sw {
+      height: 2.8rem;
+      border: 2px solid transparent;
+      border-radius: .6rem;
+      cursor: pointer
+    }
+
+    .sw.on {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--panel-bg) inset
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--panel-line);
+      font-size: .92rem
+    }
+
+    .row input[type=checkbox] {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--accent)
+    }
+
+    .row select {
+      padding: .3rem;
+      border-radius: .4rem;
+      border: 1px solid var(--panel-line);
+      background: transparent;
+      color: inherit
+    }
+
+    .row input[type=range] {
+      width: 8rem;
+      accent-color: var(--accent)
+    }
+
+    .hint {
+      margin: 1.4rem 0 0;
+      font-size: .8rem;
+      line-height: 1.5;
+      opacity: .65
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .bg {
+        animation: none
+      }
+
+      .verse,
+      #panel {
+        transition: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="pat" id="pat"></div>
+
+  <main>
+    <div>
+      <div id="time"></div>
+      <div id="date"></div>
+      <div id="hijri"></div>
+    </div>
+    <figure class="verse" id="verse">
+      <p class="ar" id="ar" lang="ar" dir="rtl"></p>
+      <blockquote class="en" id="en" style="margin:0"></blockquote>
+      <figcaption class="ref" id="ref"></figcaption>
+    </figure>
+  </main>
+
+  <div class="dock">
+    <button id="next" aria-label="Show another verse" title="Another verse (Space)"><svg class="i" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />
+      </svg></button>
+    <button id="copy" aria-label="Copy verse" title="Copy verse"><svg class="i" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="14" height="14" rx="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </svg></button>
+    <button id="gear" aria-label="Open settings" title="Settings"><svg class="i" viewBox="0 0 24 24">
+        <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+        <circle cx="16" cy="6" r="2" />
+        <circle cx="10" cy="12" r="2" />
+        <circle cx="18" cy="18" r="2" />
+      </svg></button>
+  </div>
+
+  <aside id="panel" aria-label="Settings">
+    <header>
+      <h2>Settings</h2><button class="x" id="close" aria-label="Close settings">×</button>
+    </header>
+    <h3>Background</h3>
+    <div class="sws" id="sws"></div>
+    <h3>Verse</h3>
+    <label class="row">Show Arabic <input type="checkbox" id="c-ar"></label>
+    <label class="row">Show translation <input type="checkbox" id="c-en"></label>
+    <label class="row">New verse
+      <select id="c-mode">
+        <option value="random">Random each visit</option>
+        <option value="daily">Verse of the day</option>
+      </select>
+    </label>
+    <label class="row">Text size <input type="range" id="c-size" min="0.8" max="1.4" step="0.1"></label>
+    <h3>Display</h3>
+    <label class="row">24-hour clock <input type="checkbox" id="c-24"></label>
+    <label class="row">Star pattern <input type="checkbox" id="c-pat"></label>
+    <p class="hint">Press Space or the right arrow for another verse. Translations are short renderings; check a trusted
+      translation before quoting them.</p>
+  </aside>
+  <div id="toast" role="status"></div>
+
+  <script>
+    const V = [
+      { ar: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا إِنَّ مَعَ الْعُسْرِ يُسْرًا", en: "For indeed, with hardship comes ease. Truly, with hardship comes ease.", ref: "Ash-Sharh 94:5–6" },
+      { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", en: "So remember Me, and I will remember you. Be thankful to Me, and never deny Me.", ref: "Al-Baqarah 2:152" },
+      { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", en: "Truly, it is in the remembrance of Allah that hearts find peace.", ref: "Ar-Ra‘d 13:28" },
+      { ar: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", en: "Allah does not burden any soul beyond its capacity.", ref: "Al-Baqarah 2:286" },
+      { ar: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", en: "Whoever puts their trust in Allah, He is enough for them.", ref: "At-Talaq 65:3" },
+      { ar: "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", en: "Do not lose hope in the mercy of Allah.", ref: "Az-Zumar 39:53" },
+      { ar: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", en: "Indeed, Allah is with those who are patient.", ref: "Al-Baqarah 2:153" },
+      { ar: "فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ", en: "I am near. I answer the call of the one who calls upon Me whenever they call.", ref: "Al-Baqarah 2:186" },
+      { ar: "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ", en: "So which of your Lord’s favours would the two of you deny?", ref: "Ar-Rahman 55:13" },
+      { ar: "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", en: "Your Lord has not forsaken you, nor is He displeased with you.", ref: "Ad-Duha 93:3" },
+      { ar: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا", en: "Do not lose heart, and do not grieve.", ref: "Al ‘Imran 3:139" },
+      { ar: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", en: "My Lord, open up my heart for me, and make my task easy for me.", ref: "Ta-Ha 20:25–26" },
+      { ar: "إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", en: "Indeed, the most honoured of you in Allah’s sight is the one most mindful of Him.", ref: "Al-Hujurat 49:13" },
+      { ar: "اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ", en: "Allah is the Light of the heavens and the earth.", ref: "An-Nur 24:35" }
+    ];
+    const B = [
+      { n: "Midnight", c: "linear-gradient(135deg,#0a1630,#17365a 50%,#2d5f86)" },
+      { n: "Emerald", c: "linear-gradient(135deg,#0b2f26,#14594a 50%,#2a8a6f)" },
+      { n: "Dusk", c: "linear-gradient(135deg,#231a45,#7a3f6e 50%,#e08a5c)" },
+      { n: "Sand", c: "linear-gradient(135deg,#3a2a1c,#8a5e36 50%,#d9a566)" },
+      { n: "Dawn", c: "linear-gradient(135deg,#1c2b4d,#5a6fa0 45%,#f0b98f)" },
+      { n: "Ink", c: "linear-gradient(135deg,#0b0b10,#1a1a26 55%,#2b2b3d)" }
+    ];
+    const $ = id => document.getElementById(id);
+    const D = { bg: 0, pat: true, ar: true, en: true, h24: false, mode: "random", size: 1 };
+    let S;
+    try { S = Object.assign({}, D, JSON.parse(localStorage.getItem("noor") || "{}")) } catch (e) { S = Object.assign({}, D) }
+    if (!B[S.bg]) S.bg = 0;
+    const save = () => { try { localStorage.setItem("noor", JSON.stringify(S)) } catch (e) { } };
+    let cur = -1;
+
+    function tick() {
+      const d = new Date();
+      $("time").textContent = d.toLocaleTimeString([], { hour: S.h24 ? "2-digit" : "numeric", minute: "2-digit", hour12: !S.h24 });
+      $("date").textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+      try { $("hijri").textContent = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d) } catch (e) { }
+    }
+    function render(i) {
+      const v = V[i];
+      $("ar").textContent = v.ar;
+      $("en").textContent = "“" + v.en + "”";
+      $("ref").textContent = "Surah " + v.ref;
+    }
+    function show(i, animate) {
+      cur = i;
+      const el = $("verse");
+      if (!animate) { render(i); return }
+      el.classList.add("out");
+      setTimeout(() => { render(i); el.classList.remove("out") }, 320);
+    }
+    function pickRandom() {
+      let i;
+      do { i = Math.floor(Math.random() * V.length) } while (i === cur && V.length > 1);
+      return i;
+    }
+    function daily() {
+      const d = new Date();
+      return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5) % V.length;
+    }
+    function apply() {
+      $("bg").style.backgroundImage = B[S.bg].c;
+      $("pat").classList.toggle("off", !S.pat);
+      $("ar").hidden = !S.ar;
+      $("en").hidden = !S.en;
+      document.documentElement.style.setProperty("--s", S.size);
+      document.querySelectorAll(".sw").forEach((b, i) => b.classList.toggle("on", i === S.bg));
+      tick();
+    }
+    function toast(t) {
+      const el = $("toast"); el.textContent = t; el.classList.add("on");
+      clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1600);
+    }
+    function setPanel(open) {
+      $("panel").classList.toggle("open", open);
+      $("gear").setAttribute("aria-label", open ? "Close settings" : "Open settings");
+      if (open) $("close").focus(); else $("gear").focus();
+    }
+
+    B.forEach((b, i) => {
+      const x = document.createElement("button");
+      x.className = "sw"; x.style.background = b.c; x.title = b.n;
+      x.setAttribute("aria-label", b.n + " background");
+      x.onclick = () => { S.bg = i; save(); apply() };
+      $("sws").appendChild(x);
+    });
+
+    $("c-ar").checked = S.ar; $("c-en").checked = S.en; $("c-24").checked = S.h24; $("c-pat").checked = S.pat;
+    $("c-mode").value = S.mode; $("c-size").value = S.size;
+    $("c-ar").onchange = e => { S.ar = e.target.checked; if (!S.ar && !S.en) { S.en = true; $("c-en").checked = true } save(); apply() };
+    $("c-en").onchange = e => { S.en = e.target.checked; if (!S.ar && !S.en) { S.ar = true; $("c-ar").checked = true } save(); apply() };
+    $("c-24").onchange = e => { S.h24 = e.target.checked; save(); apply() };
+    $("c-pat").onchange = e => { S.pat = e.target.checked; save(); apply() };
+    $("c-mode").onchange = e => { S.mode = e.target.value; save() };
+    $("c-size").oninput = e => { S.size = parseFloat(e.target.value); save(); apply() };
+
+    $("next").onclick = () => show(pickRandom(), true);
+    $("gear").onclick = () => setPanel(!$("panel").classList.contains("open"));
+    $("close").onclick = () => setPanel(false);
+    $("copy").onclick = async () => {
+      const v = V[cur];
+      const text = v.ar + "\n“" + v.en + "”\nSurah " + v.ref;
+      try { await navigator.clipboard.writeText(text); toast("Verse copied") }
+      catch (e) { toast("Copy is not available here") }
+    };
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && $("panel").classList.contains("open")) { setPanel(false); return }
+      const inField = e.target.closest && e.target.closest("button,input,select");
+      if (e.key === "ArrowRight" || (e.key === "n" && !inField) || (e.key === " " && !inField)) {
+        if (e.key === " ") e.preventDefault();
+        show(pickRandom(), true);
+      }
+    });
+
+    apply();
+    show(S.mode === "daily" ? daily() : pickRandom(), false);
+    setInterval(tick, 1000);
+  </script>
+</body>
+
+</html>
