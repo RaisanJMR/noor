@@ -21,6 +21,8 @@
     "zip:firefox": "wxt zip -b firefox",
     "zip:edge": "wxt zip -b edge",
     "typecheck": "tsc --noEmit",
+    "verses:build": "node --experimental-strip-types scripts/build-verses.ts",
+    "verses:test": "node --experimental-strip-types --test scripts/build-verses.test.ts",
     "postinstall": "wxt prepare"
   },
   "dependencies": {

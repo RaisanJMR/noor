@@ -24,6 +24,8 @@ pnpm install
 | `pnpm build:all` | All four production builds |
 | `pnpm zip` / `zip:firefox` / `zip:edge` | Store-ready zip in `.output` |
 | `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm verses:build` | Resolve `data/curated.json` against Tanzil files into `src/data` |
+| `pnpm verses:test` | Unit tests for the verse build script |
 
 ## Load the extension
 

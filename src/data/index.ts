@@ -6,6 +6,8 @@ export interface Verse {
   id: string;
   surahName: string;
   ar: string;
+  /** True when the card shows a contiguous excerpt of a longer ayah range. */
+  excerpt: boolean;
 }
 
 export type Language = 'en';
@@ -13,6 +15,10 @@ export type Language = 'en';
 export const verses: readonly Verse[] = versesJson;
 
 const translations: Record<Language, Record<string, string>> = { en };
+
+export const AVAILABLE_LANGUAGES: readonly { id: Language; label: string }[] = [
+  { id: 'en', label: 'English (Saheeh International)' },
+];
 
 export function verseAt(index: number): Verse {
   const verse = verses[index];

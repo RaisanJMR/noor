@@ -109,9 +109,28 @@ export function SettingsPanel({ open, settings, onChange, onClose }: Props) {
       </label>
 
       <p className="hint">
-        Press Space or the right arrow for another verse. Translations are short
-        renderings; check a trusted translation before quoting them.
+        Press Space or the right arrow for another verse. Some cards show a short
+        excerpt of a longer ayah; those are labelled “(excerpt)”.
       </p>
+
+      <h3>About and credits</h3>
+      <div className="about">
+        <p>
+          Arabic text is the Tanzil Quran Text (Uthmani), © Tanzil Project,
+          Creative Commons Attribution 3.0 — verbatim copies only; see{' '}
+          <span className="mono">tanzil.net</span>.
+        </p>
+        <p>
+          English is Saheeh International, distributed via Tanzil for
+          non-commercial use. No translation replaces the Arabic; check a trusted
+          edition before quoting.
+        </p>
+        <p>
+          Noor stores settings only on this device. It does not collect data or
+          make network requests. Full terms are in{' '}
+          <span className="mono">data/SOURCES.md</span> in the project source.
+        </p>
+      </div>
     </aside>
   );
 }

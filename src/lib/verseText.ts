@@ -1,8 +1,9 @@
 import type { Verse } from '@/src/data';
 
-/** "Surah Ash-Sharh 94:5–6" */
+/** "Surah Ash-Sharh 94:5–6" or "... (excerpt)" when truncated. */
 export function formatReference(verse: Verse): string {
-  return `Surah ${verse.surahName} ${verse.id.replace('-', '–')}`;
+  const ref = `Surah ${verse.surahName} ${verse.id.replace('-', '–')}`;
+  return verse.excerpt ? `${ref} (excerpt)` : ref;
 }
 
 export function formatForClipboard(verse: Verse, translation: string): string {
